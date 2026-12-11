@@ -44,7 +44,7 @@ CSV_COLUMNS = [
     "generation_time_s", "execution_time_s",
     "prompt_tokens", "completion_tokens",
     "line_coverage_pct", "branch_coverage_pct", "api_operation_coverage_pct",
-    "cce", "cce_verified", "total_method_time_s", "exit_status", "timeout", "timestamp",
+    "cce_verified", "verified_via_oracle_pct", "total_method_time_s", "exit_status", "timeout", "timestamp",
     "verified_coverage_pct", "attempted_ops", "verified_ops",
 ]
 
@@ -90,7 +90,7 @@ class ExperimentRunner:
             "prompt_tokens": "", "completion_tokens": "",
             "line_coverage_pct": "", "branch_coverage_pct": "",
             "api_operation_coverage_pct": "",
-            "cce": "", "cce_verified": "", "total_method_time_s": "", "exit_status": "unknown", "timeout": False,
+            "cce": "", "cce_verified": "", "verified_via_oracle_pct": "", "total_method_time_s": "", "exit_status": "unknown", "timeout": False,
             "verified_coverage_pct": "", "attempted_ops": "", "verified_ops": "",
             "timestamp": datetime.datetime.now().isoformat(),
         })
@@ -114,6 +114,33 @@ class ExperimentRunner:
                 record["generation_time_s"] = res["total_time_s"]
                 record["execution_time_s"] = ""
                 record["total_method_time_s"] = res["total_time_s"]
+
+                # ── Shared oracle (Item #1) ─────────────────────
+                try:
+                    from oracle import OASOracle
+                    oracle = OASOracle(
+                        self.cfg["benchmarks"][0]["oas_path"],
+                        bm.base_url,
+                    )
+                    import json as _json
+                    spec = _json.loads(Path(self.cfg["benchmarks"][0]["oas_path"]).read_text())
+                    all_ops = []
+                    for p, methods_dict in spec.get("paths", {}).items():
+                        for verb in methods_dict:
+                            if verb.lower() in ("get","post","put","delete","patch","head","options"):
+                                all_ops.append((p, verb.upper()))
+                    oracle_passed = 0
+                    for (path, verb) in all_ops:
+                        ok, _, _ = oracle.verify(path, verb)
+                        if ok:
+                            oracle_passed += 1
+                    record["verified_via_oracle_pct"] = round(
+                        oracle_passed / len(all_ops) * 100, 2
+                    ) if all_ops else 0.0
+                    print(f"  oracle: {oracle_passed}/{len(all_ops)} operations verified ({record['verified_via_oracle_pct']}%)")
+                except Exception as e:
+                    print(f"oracle verification failed: {e}")
+                    record["verified_via_oracle_pct"] = ""
                 record["api_operation_coverage_pct"] = round(
                     res["attempted_ops"] / max(total, 1) * 100, 2
                 ) if res["attempted_ops"] else 0.0
@@ -208,6 +235,38 @@ class ExperimentRunner:
             print(f"  coverage: attempted={cov['attempted_coverage_pct']}%, verified={cov['verified_coverage_pct']}%")
         except Exception as e:
             print(f"coverage computation failed: {e}")
+
+        # ── Shared oracle verification (Item #1) ──────────────
+        try:
+            from oracle import OASOracle
+            oracle = OASOracle(
+                self.cfg["benchmarks"][0]["oas_path"],
+                bm.base_url,
+            )
+            # Load OAS operations
+            import json as _json
+            spec = _json.loads(Path(self.cfg["benchmarks"][0]["oas_path"]).read_text())
+            all_ops = []
+            for p, methods in spec.get("paths", {}).items():
+                for verb in methods:
+                    if verb.lower() in ("get","post","put","delete","patch","head","options"):
+                        all_ops.append((p, verb.upper()))
+
+            # Verify each operation against the oracle
+            oracle_passed = 0
+            for (path, verb) in all_ops:
+                ok, _, _ = oracle.verify(path, verb)
+                if ok:
+                    oracle_passed += 1
+
+            record["verified_via_oracle_pct"] = round(
+                oracle_passed / len(all_ops) * 100, 2
+            ) if all_ops else 0.0
+            print(f"  oracle: {oracle_passed}/{len(all_ops)} operations verified ({record['verified_via_oracle_pct']}%)")
+        except Exception as e:
+
+            print(f"oracle verification failed: {e}")
+            record["verified_via_oracle_pct"] = ""
 
         # CCE: only defined if we have real operation coverage. For this checkpoint we
         # don't yet have coverage instrumentation, so leave blank rather than fake it.
