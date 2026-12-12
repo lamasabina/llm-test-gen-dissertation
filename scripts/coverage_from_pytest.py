@@ -53,18 +53,36 @@ def _body_verbs_for_endpoint(test_code, endpoint):
 
 
 def _resolve_parametrized(endpoint, oas_ops, test_code):
-    """Resolve a parametrized endpoint to specific (verb, path) targets."""
     candidates = [(om, op) for om, op in oas_ops if _template_match_single(endpoint, op)]
     if not candidates:
-        return [(("GET"), endpoint)], False   # unmatched
+        return [(("GET"), endpoint)], False
     if len(candidates) == 1:
         return candidates, False
-    # Multiple OAS methods on this path — use body verbs
+
+    # Try body verbs first
     body_verbs = _body_verbs_for_endpoint(test_code, endpoint)
     specific = [c for c in candidates if c[0] in body_verbs]
     if len(specific) == 1:
         return specific, False
-    # Ambiguous: count once, flag it
+
+    # NEW: If body parsing failed, check the parametrize list for the method
+    # Rep 9 format: @pytest.mark.parametrize('endpoint, method', [('/catalogue', 'GET'), ...])
+    # This tries to extract the method directly from the parametrize block
+    import re
+    # Match the parametrize block, then find the tuple containing this endpoint
+    block_match = re.search(
+        r"parametrize\s*\(\s*['\"]endpoint,\s*method['\"]\s*,\s*\[(.*?)\]\s*\)",
+        test_code, re.DOTALL
+    )
+    if block_match:
+        block = block_match.group(1)
+        # Find tuples like ('/catalogue', 'GET')
+        for tuple_match in re.finditer(r"\(\s*['\"]([^'\"]+)['\"]\s*,\s*['\"](\w+)['\"]\s*\)", block):
+            ep, method = tuple_match.group(1), tuple_match.group(2).upper()
+            if ep == endpoint and (method, endpoint) in candidates:
+                return [(method, endpoint)], False
+
+    # Fallback: count once, flag ambiguous
     return [candidates[0]], True
 
 
