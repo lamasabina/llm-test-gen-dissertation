@@ -63,6 +63,31 @@ def write_test_file(cleaned_code: str, out_path: Path, base_url: str) -> Path:
     out_path.write_text(header + body.lstrip())
     return out_path
 
+def _install_requests_recorder():
+    """
+    Install a monkeypatch on requests.Session.request to log every
+    (method, url, status_code) tuple to a global list.
+    """
+    import requests
+    if hasattr(requests.Session, "_recorder_installed"):
+        return
+
+    _captured = []
+
+    original_request = requests.Session.request
+
+    def recording_request(self, method, url, **kwargs):
+        response = original_request(self, method, url, **kwargs)
+        _captured.append({
+            "method": method.upper(),
+            "url": url,
+            "status_code": response.status_code,
+        })
+        return response
+
+    requests.Session.request = recording_request
+    requests.Session._recorder_installed = True
+    requests.Session._captured = _captured
 
 def execute_test_file(test_path: Path, timeout_s: int = 120) -> dict:
     """

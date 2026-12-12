@@ -1,0 +1,9 @@
+axis,count,percentage
+assertion_error,531,41.7
+path_parameter,500,39.3
+wrong_status,129,10.1
+method_mismatch,83,6.5
+invalid_id,30,2.4
+auth_required,0,0.0
+connection_error,0,0.0
+unknown,0,0.0

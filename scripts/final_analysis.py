@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 PROJ = Path(__file__).resolve().parent.parent
-CSV = PROJ / "results" / "raw" / "results_frozen_15.csv"
+CSV = PROJ / "results" / "raw" / "results_frozen_15_v3.csv"
 FIG = PROJ / "results" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 

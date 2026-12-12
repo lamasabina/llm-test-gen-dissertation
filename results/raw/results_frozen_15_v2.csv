@@ -1,0 +1,16 @@
+run_id,benchmark,method,budget_minutes,repetition,generation_time_s,execution_time_s,prompt_tokens,completion_tokens,line_coverage_pct,branch_coverage_pct,api_operation_coverage_pct,cce_verified,verified_via_oracle_pct,total_method_time_s,exit_status,timeout,timestamp,verified_coverage_pct,attempted_ops,verified_ops
+llm_few_shot_sock-shop_5m_rep8_20261211_135857,sock-shop,llm_few_shot,5,8,59.985,1.115,1092,1199,,,70.0,0.1637,30.0,61.1,"passed=1,failed=11,errors=0",False,2026-12-11T13:58:57.286135,10.0,7,1
+llm_few_shot_sock-shop_5m_rep9_20261211_094815,sock-shop,llm_few_shot,5,9,61.816,1.089,1092,1214,,,70.0,0.159,30.0,62.905,"passed=1,failed=10,errors=0",False,2026-12-11T09:48:15.515912,10.0,7,1
+llm_few_shot_sock-shop_5m_rep9_20261211_135958,sock-shop,llm_few_shot,5,9,61.218,1.274,1092,1214,,,70.0,0.16,30.0,62.492,"passed=1,failed=10,errors=0",False,2026-12-11T13:59:58.882840,10.0,7,1
+llm_few_shot_sock-shop_5m_rep10_20261211_094918,sock-shop,llm_few_shot,5,10,72.009,1.225,1092,1402,,,70.0,0.1365,30.0,73.234,"passed=1,failed=13,errors=0",False,2026-12-11T09:49:18.954941,10.0,7,1
+llm_few_shot_sock-shop_5m_rep10_20261211_140101,sock-shop,llm_few_shot,5,10,71.319,1.235,1092,1402,,,70.0,0.1378,30.0,72.554,"passed=1,failed=13,errors=0",False,2026-12-11T14:01:01.982887,10.0,7,1
+llm_zero_shot_sock-shop_5m_rep8_20261211_135534,sock-shop,llm_zero_shot,5,8,29.795,2.069,741,637,,,80.0,1.5692,90.0,31.864,"passed=18,failed=18,errors=0",False,2026-12-11T13:55:34.076063,50.0,8,5
+llm_zero_shot_sock-shop_5m_rep9_20261211_094420,sock-shop,llm_zero_shot,5,9,15.304,1.038,741,330,,,0.0,0.0,40.0,16.342,"passed=1,failed=9,errors=0",False,2026-12-11T09:44:20.864473,0.0,0,0
+llm_zero_shot_sock-shop_5m_rep9_20261211_135606,sock-shop,llm_zero_shot,5,9,15.178,1.006,741,330,,,0.0,0.0,40.0,16.184,"passed=1,failed=9,errors=0",False,2026-12-11T13:56:06.451772,0.0,0,0
+llm_zero_shot_sock-shop_5m_rep10_20261211_094437,sock-shop,llm_zero_shot,5,10,35.492,1.053,741,752,,,30.0,0.2736,10.0,36.545,"passed=1,failed=9,errors=0",False,2026-12-11T09:44:37.764453,10.0,3,1
+llm_zero_shot_sock-shop_5m_rep10_20261211_135623,sock-shop,llm_zero_shot,5,10,35.462,1.043,741,752,,,30.0,0.2739,10.0,36.505,"passed=1,failed=9,errors=0",False,2026-12-11T13:56:23.110753,10.0,3,1
+schemathesis_sock-shop_5m_rep8_20261211_135421,sock-shop,schemathesis,5,8,4.174,,,,,,100.0,0.0,,4.174,"exit=1,attempted=10,verified=0",False,2026-12-11T13:54:21.357219,0.0,10,0
+schemathesis_sock-shop_5m_rep9_20261211_094239,sock-shop,schemathesis,5,9,4.253,,,,,,100.0,0.0,,4.253,"exit=1,attempted=10,verified=0",False,2026-12-11T09:42:39.996325,0.0,10,0
+schemathesis_sock-shop_5m_rep9_20261211_135426,sock-shop,schemathesis,5,9,4.253,,,,,,100.0,0.0,,4.253,"exit=1,attempted=10,verified=0",False,2026-12-11T13:54:26.055164,0.0,10,0
+schemathesis_sock-shop_5m_rep10_20261211_094244,sock-shop,schemathesis,5,10,4.373,,,,,,100.0,0.0,,4.373,"exit=1,attempted=10,verified=0",False,2026-12-11T09:42:44.735809,0.0,10,0
+schemathesis_sock-shop_5m_rep10_20261211_135430,sock-shop,schemathesis,5,10,4.318,,,,,,100.0,0.0,,4.318,"exit=1,attempted=10,verified=0",False,2026-12-11T13:54:30.831454,0.0,10,0
