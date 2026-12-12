@@ -69,19 +69,55 @@ def _resolve_parametrized(endpoint, oas_ops, test_code):
 
 
 def _test_id_to_ops(test_id, oas_ops, test_code):
-    """Return (targets, ambiguous, raw_endpoint)."""
-    # Form B: parametrized [endpoint]
+    # ── Form C: plain-name mapping (e.g. test_list_products) ───
+    PLAIN_MAP = {
+        "test_list_products": ("/catalogue", "GET"),
+        "test_get_product": ("/catalogue/{id}", "GET"),
+        "test_get_cart": ("/carts/{id}", "GET"),
+        "test_create_cart": ("/carts", "POST"),
+        "test_list_cart_items": ("/carts/{id}/items", "GET"),
+        "test_add_item_to_cart": ("/carts/{id}/items", "POST"),
+        "test_list_orders": ("/orders", "GET"),
+        "test_create_order": ("/orders", "POST"),
+        "test_get_customer": ("/customers/{id}", "GET"),
+        "test_create_customer": ("/customers", "POST"),
+    }
+    # Strip parametrization to get the base function name
+    base_name = test_id.split("[")[0].strip()
+    if base_name in PLAIN_MAP:
+        path, method = PLAIN_MAP[base_name]
+        return [(method, path)], False, path
+
+    # ── Form B: parametrized [endpoint] ─────────────────────────
     m = re.search(r"\[([^\]]+)\]", test_id)
     if m:
         endpoint = m.group(1)
-        targets, ambiguous = _resolve_parametrized(endpoint, oas_ops, test_code)
-        return targets, ambiguous, endpoint
+        # Strip extra fields like -GET-200-body0
+        parts = endpoint.split("-")
+        path = parts[0]
+        method = "GET"
+        for p in parts[1:]:
+            if p.upper() in VERBS:
+                method = p.upper()
+                break
+        return [(method, path)], False, path
 
-    # Form A: test_<endpoint>_<verb>
+    # ── Form A: test_<endpoint>_<verb> ─────────────────────────
     lname = test_id.lower()
     verb = next((v.upper() for v in VERBS if v in lname), None)
     if not verb:
         return [], False, None
+    core = lname
+    for v in VERBS:
+        core = core.replace("_" + v, "").replace(v + "_", "")
+    core = core.replace("test_", "").strip("_")
+    for om, op in oas_ops:
+        if om != verb:
+            continue
+        tokens = [t.lower() for t in re.split(r"[{}/]", op) if t and t != "id"]
+        if any(tok in core for tok in tokens):
+            return [(om, op)], False, op
+    return [(verb, "/" + core.replace("_", "/"))], False, None
     core = lname
     for v in VERBS:
         core = core.replace("_" + v, "").replace(v + "_", "")
