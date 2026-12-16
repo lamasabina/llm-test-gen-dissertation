@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="12" time="0.742" timestamp="2026-12-16T08:29:56.428324+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_catalogue_get" time="0.061" /><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_catalogue_get_with_id" time="0.051"><failure message="AssertionError: assert 'id' in {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'}">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:26: in test_catalogue_get_with_id
+    assert "id" in data
+E   AssertionError: assert 'id' in {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'}</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_carts_get" time="0.049"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:31: in test_carts_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_carts_get_with_id" time="0.048"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:40: in test_carts_get_with_id
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_carts_post" time="0.077"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:48: in test_carts_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_carts_items_get" time="0.052"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:56: in test_carts_items_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_carts_items_post" time="0.071"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:65: in test_carts_items_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_orders_get" time="0.049"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:73: in test_orders_get
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_orders_post" time="0.055"><failure message="assert 500 == 201&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:82: in test_orders_post
+    assert response.status_code == 201
+E   assert 500 == 201
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_customers_get" time="0.025"><failure message="AssertionError: assert False&#10; +  where False = isinstance({'_embedded': {'customer': [{'firstName': 'Eve', 'lastName': 'Berger', 'username': 'Eve_Berger', 'id': '57a98d98e4b00679b4a830af', ...}, {'firstName': 'User', 'lastName': 'Name', 'username': 'user', 'id': '57a98d98e4b00679b4a830b2', ...}, {'firstName': 'User1', 'lastName': 'Name1', 'username': 'user1', 'id': '57a98d98e4b00679b4a830b5', ...}, {'firstName': '', 'lastName': '', 'username': '', 'id': '6afc05f9ee11cb00012a5432', ...}]}}, list)">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:92: in test_customers_get
+    assert isinstance(data, list)
+E   AssertionError: assert False
+E    +  where False = isinstance({'_embedded': {'customer': [{'firstName': 'Eve', 'lastName': 'Berger', 'username': 'Eve_Berger', 'id': '57a98d98e4b00679b4a830af', ...}, {'firstName': 'User', 'lastName': 'Name', 'username': 'user', 'id': '57a98d98e4b00679b4a830b2', ...}, {'firstName': 'User1', 'lastName': 'Name1', 'username': 'user1', 'id': '57a98d98e4b00679b4a830b5', ...}, {'firstName': '', 'lastName': '', 'username': '', 'id': '6afc05f9ee11cb00012a5432', ...}]}}, list)</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_customers_post" time="0.074"><failure message="assert 200 == 201&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:99: in test_customers_post
+    assert response.status_code == 201
+E   assert 200 == 201
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep2_20261216_082852" name="test_customers_get_with_id" time="0.049"><failure message="AssertionError: assert 'id' in {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'}">results/processed/llm_few_shot_sock-shop_5m_rep2_20261216_082852.py:110: in test_customers_get_with_id
+    assert "id" in data
+E   AssertionError: assert 'id' in {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'}</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="36" time="2.230" timestamp="2026-12-16T08:27:14.523939+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/catalogue]" time="0.079" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/catalogue/{id}]" time="0.055" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/carts/{id}]" time="0.055"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:11: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/carts]" time="0.050"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:11: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/carts/{id}/items]" time="0.051"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:11: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/orders]" time="0.071"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:11: in test_endpoints
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/orders/{id}]" time="0.627"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:11: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/customers/{id}]" time="0.027" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_endpoints[/customers]" time="0.010" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/catalogue]" time="0.010" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/catalogue/{id}]" time="0.050" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/carts/{id}]" time="0.046"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:16: in test_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/carts]" time="0.047"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:16: in test_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/carts/{id}/items]" time="0.053"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:16: in test_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/orders]" time="0.053" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/orders/{id}]" time="0.041"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:16: in test_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/customers/{id}]" time="0.017" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_json_response[/customers]" time="0.011" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/catalogue]" time="0.014" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/catalogue/{id}]" time="0.052" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/carts/{id}]" time="0.049"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:21: in test_http_status_code
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/carts]" time="0.049"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:21: in test_http_status_code
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/carts/{id}/items]" time="0.052"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:21: in test_http_status_code
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/orders]" time="0.046"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:21: in test_http_status_code
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/orders/{id}]" time="0.036"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:21: in test_http_status_code
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/customers/{id}]" time="0.013" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_http_status_code[/customers]" time="0.008" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/catalogue]" time="0.008" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/catalogue/{id}]" time="0.048" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/carts/{id}]" time="0.049"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:26: in test_at_least_one_field_in_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/carts]" time="0.046"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:26: in test_at_least_one_field_in_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/carts/{id}/items]" time="0.045"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:26: in test_at_least_one_field_in_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/orders]" time="0.050" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/orders/{id}]" time="0.036"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep8_20261216_082641.py:26: in test_at_least_one_field_in_json_response
+    assert response.json()
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/customers/{id}]" time="0.014" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep8_20261216_082641" name="test_at_least_one_field_in_json_response[/customers]" time="0.010" /></testsuite></testsuites>

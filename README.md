@@ -1,40 +1,38 @@
-# LLM Test Generation for REST Microservices — Replication Package
+# LLM Test Generation for REST Microservices — Final Replication Package
 
-This repository contains the code and frozen dataset for the MSc dissertation:
+MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for REST Microservices: Coverage vs. Execution Cost in CI/CD-Constrained Environments**
 
-**"Empirical Evaluation of LLM-Based Test Case Generation for REST Microservices: Coverage vs. Execution Cost in CI/CD-Constrained Environments"**
-
-by Sabina Ghising (London Met ID: 24059547)
+**Author:** Sabina Ghising (London Met ID: 24059547)
+**Tag:** dissertation-experiment-v2.0
 
 ## What This Study Compares
+- **Code Llama 7B** (zero-shot and few-shot) via Ollama
+- **Schemathesis 4.25.2** (property-based testing)
+- **Benchmark:** Sock Shop (10 REST operations, OpenAPI 3.0)
+- **Budget:** 5-minute per run
+- **Repetitions:** 10 per method (30 runs total)
 
-- **Code Llama 7B** (via Ollama, Q4_K_M quantisation) — zero-shot and few-shot prompting
-- **Schemathesis 4.25.2** — property-based testing from OpenAPI
+## Key Results (v1.8 / final dataset)
+| Method | Attempted | Oracle verified | LLM verified |
+|---|---|---|---|
+| LLM zero-shot | 72.0% | 43.0% | 18.0% |
+| LLM few-shot | 73.0% | 42.0% | 12.0% |
+| Schemathesis | 100.0% | 60.0% | 0.0% |
 
-**Benchmark:** Sock Shop (10 REST operations, OpenAPI 3.0)
-**Budget:** 5-minute execution budget
-**Repetitions:** 5 per method (15 total runs)
+Kruskal-Wallis H = 16.218, p < 0.001. See `results/final/` for the dataset.
+
+## Reproducing
+1. Install Python 3.13, Docker, Ollama.
+2. `ollama pull codellama:7b-instruct-q4_K_M`
+3. `python3 scripts/run_final_30.py`
+4. `python3 scripts/final_analysis.py`
 
 ## Contents
-
-- `scripts/` — The RATE framework (7 modules)
-- `config/` — `experiment.yaml` and the OpenAPI specification
-- `benchmarks/sock-shop/` — Docker Compose and OAS files for reproducibility
-- `results/raw/results_frozen_15.csv` — The frozen 15-run dataset
-- `results/raw/calibration.csv` — Parser calibration runs (not part of the study)
-- `results/figures/` — The three figures used in Chapter 5
-
-## Reproducibility
-
-The exact version used in the dissertation is tagged as **`dissertation-experiment-v1.1`**.
-
-## Limitations
-
-Three measurement limitations are documented in §3.10 of the dissertation:
-1. LLM verified coverage = test's own assertion passed
-2. Schemathesis verified coverage = JUnit testcase didn't fail
-3. Operation lists for Schemathesis are illustrative (counts are valid)
+- `scripts/` — 11 Python modules (orchestration, generation, execution, coverage, oracle, failure analysis)
+- `config/` — `experiment.yaml`, OpenAPI spec
+- `results/final/` — Final 30-run dataset, generated tests, JUnit XML
+- `results/figures/` — Figures 1–5
+- `benchmarks/sock-shop/` — Docker Compose + OpenAPI
 
 ## License
-
-MIT (see LICENSE file).
+MIT (see LICENSE)

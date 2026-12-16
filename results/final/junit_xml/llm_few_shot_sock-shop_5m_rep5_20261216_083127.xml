@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="10" time="0.583" timestamp="2026-12-16T08:32:16.266352+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_catalogue_get" time="0.040" /><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_catalogue_get_with_id" time="0.051"><failure message="AssertionError: assert 'id' in {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'}&#10; +  where {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'} = json()&#10; +    where json = &lt;Response [200]&gt;.json">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:22: in test_catalogue_get_with_id
+    assert "id" in response.json()
+E   AssertionError: assert 'id' in {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'}
+E    +  where {'error': 'Do: not found', 'status_code': 500, 'status_text': 'Internal Server Error'} = json()
+E    +    where json = &lt;Response [200]&gt;.json</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_carts_get" time="0.047" /><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_carts_post" time="0.046"><failure message="assert 404 in (201, 400, 409)&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:34: in test_carts_post
+    assert response.status_code in (201, 400, 409)
+E   assert 404 in (201, 400, 409)
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_carts_items_get" time="0.047" /><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_carts_items_post" time="0.048"><failure message="assert 404 in (201, 400, 409)&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:49: in test_carts_items_post
+    assert response.status_code in (201, 400, 409)
+E   assert 404 in (201, 400, 409)
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_orders_get" time="0.051"><failure message="assert 500 in (200, 401)&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:55: in test_orders_get
+    assert response.status_code in (200, 401)
+E   assert 500 in (200, 401)
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_orders_post" time="0.054"><failure message="assert 500 in (201, 400, 401)&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:62: in test_orders_post
+    assert response.status_code in (201, 400, 401)
+E   assert 500 in (201, 400, 401)
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_customers_get" time="0.066"><failure message="AssertionError: assert 'id' in {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'}&#10; +  where {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'} = json()&#10; +    where json = &lt;Response [200]&gt;.json">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:71: in test_customers_get
+    assert "id" in response.json()
+E   AssertionError: assert 'id' in {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'}
+E    +  where {'error': 'Do: Invalid Id Hex', 'status_code': 500, 'status_text': 'Internal Server Error'} = json()
+E    +    where json = &lt;Response [200]&gt;.json</failure></testcase><testcase classname="results.processed.llm_few_shot_sock-shop_5m_rep5_20261216_083127" name="test_customers_post" time="0.071"><failure message="assert 200 in (201, 400, 409)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_few_shot_sock-shop_5m_rep5_20261216_083127.py:76: in test_customers_post
+    assert response.status_code in (201, 400, 409)
+E   assert 200 in (201, 400, 409)
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase></testsuite></testsuites>

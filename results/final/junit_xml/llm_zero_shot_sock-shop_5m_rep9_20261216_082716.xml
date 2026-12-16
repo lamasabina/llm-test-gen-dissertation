@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="10" time="0.649" timestamp="2026-12-16T08:27:33.723906+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/catalogue-GET]" time="0.074"><failure message="TypeError: list indices must be integers or slices, not str">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:25: in test_endpoints
+    assert response.json()['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: list indices must be integers or slices, not str</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/catalogue/{id}-GET]" time="0.058"><failure message="KeyError: 'data'">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:25: in test_endpoints
+    assert response.json()['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'data'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/carts/{id}-GET]" time="0.049"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/carts-POST]" time="0.047"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/carts/{id}/items-GET]" time="0.052"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/carts/{id}/items-POST]" time="0.057"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/orders-GET]" time="0.056"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/orders-POST]" time="0.057"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:23: in test_endpoints
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/customers/{id}-GET]" time="0.089"><failure message="KeyError: 'data'">results/processed/llm_zero_shot_sock-shop_5m_rep9_20261216_082716.py:25: in test_endpoints
+    assert response.json()['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'data'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep9_20261216_082716" name="test_endpoints[/customers-POST]" time="0.059" /></testsuite></testsuites>

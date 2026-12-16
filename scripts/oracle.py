@@ -14,8 +14,8 @@ from pathlib import Path
 
 class OASOracle:
     def __init__(self, oas_path, base_url=None):
-        # base_url accepted for backward compatibility, not used
         self.spec = json.loads(Path(oas_path).read_text())
+        self.base_url = base_url or "http://localhost:80"
 
     def _parse_test_name(self, name):
         m = re.search(r"\[([^\]]+)\]", name)
@@ -88,3 +88,23 @@ class OASOracle:
                                  "status": "FAILED", "actual": actual,
                                  "documented": documented, "verified": is_verified})
         return len(verified), len(attempted), per_test
+
+    def verify(self, path, method, status_code=None):
+        """
+        Legacy compatibility method for experiment_runner.py.
+        Sends a plain HTTP request and checks the response against the OAS.
+        Returns (is_verified, actual_status, reason).
+        """
+        import requests
+        try:
+            url = self.base_url.rstrip("/") + path
+            resp = requests.request(method.upper(), url, timeout=10)
+            method_spec = self.spec.get("paths", {}).get(path, {}).get(method.lower(), {})
+            documented = [int(c) for c in method_spec.get("responses", {}).keys() if c.isdigit()]
+            if documented:
+                ok = resp.status_code in documented
+                return ok, resp.status_code, f"status {resp.status_code} in {documented}"
+            else:
+                return resp.status_code < 500, resp.status_code, f"no documented codes"
+        except Exception as e:
+            return False, 0, str(e)

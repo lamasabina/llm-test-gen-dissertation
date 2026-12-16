@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="17" skipped="0" tests="17" time="1.184" timestamp="2026-12-16T08:23:53.551835+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/catalogue-GET-200-response_body0]" time="0.079"><failure message="AssertionError: assert [{'id': '03fe...'], ...}, ...] == {'products': ...'Product 2'}]}&#10;  &#10;  Full diff:&#10;  - {&#10;  -     'products': [&#10;  -         {&#10;  -             'id': 1,&#10;  -             'name': 'Product 1',...&#10;  &#10;  ...Full output truncated (163 lines hidden), use '-vv' to show">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:33: in test_endpoints
+    assert response.json() == response_body
+E   AssertionError: assert [{'id': '03fe...'], ...}, ...] == {'products': ...'Product 2'}]}
+E     
+E     Full diff:
+E     - {
+E     -     'products': [
+E     -         {
+E     -             'id': 1,
+E     -             'name': 'Product 1',...
+E     
+E     ...Full output truncated (163 lines hidden), use '-vv' to show</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/catalogue/{id}-GET-200-response_body1]" time="0.052"><failure message="AssertionError: assert {'error': 'Do...Server Error'} == {'product': {... 'Product 1'}}&#10;  &#10;  Left contains 3 more items:&#10;  {'error': 'Do: not found',&#10;   'status_code': 500,&#10;   'status_text': 'Internal Server Error'}&#10;  Right contains 1 more item:&#10;  {'product': {'id': 1, 'name': 'Product 1'}}...&#10;  &#10;  ...Full output truncated (11 lines hidden), use '-vv' to show">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:33: in test_endpoints
+    assert response.json() == response_body
+E   AssertionError: assert {'error': 'Do...Server Error'} == {'product': {... 'Product 1'}}
+E     
+E     Left contains 3 more items:
+E     {'error': 'Do: not found',
+E      'status_code': 500,
+E      'status_text': 'Internal Server Error'}
+E     Right contains 1 more item:
+E     {'product': {'id': 1, 'name': 'Product 1'}}...
+E     
+E     ...Full output truncated (11 lines hidden), use '-vv' to show</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/catalogue/{id}-GET-404-response_body2]" time="0.054"><failure message="assert 200 == 404&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 200 == 404
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts/{id}-GET-200-response_body3]" time="0.055"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts/{id}-GET-404-response_body4]" time="0.052"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:33: in test_endpoints
+    assert response.json() == response_body
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts-POST-201-response_body5]" time="0.068"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts/{id}/items-GET-200-response_body6]" time="0.053"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts/{id}/items-GET-404-response_body7]" time="0.063"><failure message="requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)">.venv/lib/python3.13/site-packages/requests/models.py:1116: in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py:363: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:33: in test_endpoints
+    assert response.json() == response_body
+           ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/requests/models.py:1120: in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+E   requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/carts/{id}/items-POST-201-response_body8]" time="0.054"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/orders-GET-200-response_body9]" time="0.060"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/orders-GET-401-response_body10]" time="0.057"><failure message="assert 500 == 401&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 500 == 401
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/orders-POST-201-response_body11]" time="0.062"><failure message="assert 500 == 201&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 500 == 201
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/orders-POST-401-response_body12]" time="0.062"><failure message="assert 500 == 401&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 500 == 401
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/customers/{id}-GET-200-response_body13]" time="0.066"><failure message="AssertionError: assert {'error': 'Do...Server Error'} == {'customer': ...'Customer 1'}}&#10;  &#10;  Left contains 3 more items:&#10;  {'error': 'Do: Invalid Id Hex',&#10;   'status_code': 500,&#10;   'status_text': 'Internal Server Error'}&#10;  Right contains 1 more item:&#10;  {'customer': {'id': 1, 'name': 'Customer 1'}}...&#10;  &#10;  ...Full output truncated (11 lines hidden), use '-vv' to show">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:33: in test_endpoints
+    assert response.json() == response_body
+E   AssertionError: assert {'error': 'Do...Server Error'} == {'customer': ...'Customer 1'}}
+E     
+E     Left contains 3 more items:
+E     {'error': 'Do: Invalid Id Hex',
+E      'status_code': 500,
+E      'status_text': 'Internal Server Error'}
+E     Right contains 1 more item:
+E     {'customer': {'id': 1, 'name': 'Customer 1'}}...
+E     
+E     ...Full output truncated (11 lines hidden), use '-vv' to show</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/customers/{id}-GET-404-response_body14]" time="0.058"><failure message="assert 200 == 404&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 200 == 404
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/customers-POST-201-response_body15]" time="0.086"><failure message="assert 200 == 201&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 200 == 201
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep1_20261216_082308" name="test_endpoints[/customers-POST-400-response_body16]" time="0.078"><failure message="assert 200 == 400&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep1_20261216_082308.py:31: in test_endpoints
+    assert response.status_code == status_code
+E   assert 200 == 400
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase></testsuite></testsuites>

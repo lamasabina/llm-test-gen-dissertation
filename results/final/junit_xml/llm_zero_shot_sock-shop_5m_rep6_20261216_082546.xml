@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="12" time="0.712" timestamp="2026-12-16T08:26:23.573168+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_catalogue_get" time="0.054" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_catalogue_get_id" time="0.052"><failure message="KeyError: 'id'">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:20: in test_catalogue_get_id
+    assert response.json()['id'] == 1
+           ^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_carts_get" time="0.051"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:24: in test_carts_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_carts_get_id" time="0.053"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:29: in test_carts_get_id
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_carts_post" time="0.053"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:34: in test_carts_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_carts_items_get" time="0.060"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:39: in test_carts_items_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_carts_items_post" time="0.057"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:44: in test_carts_items_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_orders_get" time="0.060"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:49: in test_orders_get
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_orders_post" time="0.057"><failure message="assert 500 == 201&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:54: in test_orders_post
+    assert response.status_code == 201
+E   assert 500 == 201
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_customers_get" time="0.027" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_customers_get_id" time="0.055"><failure message="KeyError: 'id'">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:65: in test_customers_get_id
+    assert response.json()['id'] == 1
+           ^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep6_20261216_082546" name="test_customers_post" time="0.066"><failure message="assert 200 == 201&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep6_20261216_082546.py:69: in test_customers_post
+    assert response.status_code == 201
+E   assert 200 == 201
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase></testsuite></testsuites>

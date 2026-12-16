@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="10" time="0.640" timestamp="2026-12-16T08:28:12.128785+05:45" hostname="Sabinas-MacBook-Air.local"><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_catalogue_get" time="0.066" /><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_catalogue_id_get" time="0.051"><failure message="KeyError: 'id'">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:20: in test_catalogue_id_get
+    assert response.json()['id'] == '123'
+           ^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_cart_get" time="0.048"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:24: in test_cart_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_cart_post" time="0.050"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:29: in test_cart_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_cart_items_get" time="0.053"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:34: in test_cart_items_get
+    assert response.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_cart_items_post" time="0.053"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:39: in test_cart_items_post
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_order_get" time="0.055"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:44: in test_order_get
+    assert response.status_code == 200
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_order_post" time="0.064"><failure message="assert 500 == 201&#10; +  where 500 = &lt;Response [500]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:49: in test_order_post
+    assert response.status_code == 201
+E   assert 500 == 201
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_customer_get" time="0.081"><failure message="KeyError: 'id'">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:55: in test_customer_get
+    assert response.json()['id'] == '123'
+           ^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'id'</failure></testcase><testcase classname="results.processed.llm_zero_shot_sock-shop_5m_rep10_20261216_082734" name="test_customer_post" time="0.066"><failure message="assert 200 == 201&#10; +  where 200 = &lt;Response [200]&gt;.status_code">results/processed/llm_zero_shot_sock-shop_5m_rep10_20261216_082734.py:59: in test_customer_post
+    assert response.status_code == 201
+E   assert 200 == 201
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase></testsuite></testsuites>

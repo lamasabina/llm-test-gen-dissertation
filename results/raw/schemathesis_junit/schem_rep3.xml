@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="9" skipped="0" tests="10" time="3.647121">
+  <testsuite name="schemathesis" hostname="Sabinas-MacBook-Air.local" errors="0" failures="9" skipped="0" tests="10" time="3.647121">
+    <testcase name="POST /carts" time="0.072735">
+      <failure type="failure">1. Test Case ID: z4E5MA
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;Cannot TRACE /carts&lt;/pre&gt;
+    &lt;/body&gt;`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:80/carts</failure>
+      <failure type="failure">1. Test Case ID: fhh6Rm
+
+- Undocumented HTTP status code
+
+    Received: 404
+    Documented: 201
+
+[404] Not Found:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;Cannot POST /carts&lt;/pre&gt;
+    &lt;/body&gt;`
+
+Reproduce with:
+
+    curl -X POST http://localhost:80/carts</failure>
+    </testcase>
+    <testcase name="POST /carts/{id}/items" time="0.623557">
+      <failure type="failure">1. Test Case ID: RWNDYo
+
+- Server error
+
+- Unsupported methods
+
+    Unsupported method QUERY returned 502, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[502] Bad Gateway:
+
+    `Bad Gateway`
+
+Reproduce with:
+
+    curl -X QUERY http://localhost:80/carts/0/items</failure>
+    </testcase>
+    <testcase name="POST /customers" time="0.078738">
+      <failure type="failure">1. Test Case ID: 2GcQDx
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;Cannot TRACE /customers&lt;/pre&gt;
+    &lt;/body&gt;`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:80/customers</failure>
+      <failure type="failure">1. Test Case ID: RzVtyW
+
+- Undocumented HTTP status code
+
+    Received: 200
+    Documented: 201, 400
+
+[200] OK:
+
+    `{"error":"Do: E11000 duplicate key error collection: users.customers index: username_1 dup key: { : \"\" }","status_code":500,"status_text":"Internal Server Error"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:80/customers</failure>
+    </testcase>
+    <testcase name="POST /orders" time="0.105477">
+      <failure type="failure">1. Test Case ID: ecHyqY
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;Cannot TRACE /orders&lt;/pre&gt;
+    &lt;/body&gt;`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:80/orders</failure>
+      <failure type="failure">1. Test Case ID: 425R6m
+
+- Server error
+
+- Undocumented HTTP status code
+
+    Received: 500
+    Documented: 201, 401
+
+[500] Internal Server Error:
+
+    `{"message":"User not logged in.","error":{}}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:80/orders</failure>
+    </testcase>
+    <testcase name="GET /carts/{id}" time="0.614983">
+      <failure type="failure">1. Test Case ID: JO06Nh
+
+- Server error
+
+- Unsupported methods
+
+    Unsupported method QUERY returned 502, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[502] Bad Gateway:
+
+    `Bad Gateway`
+
+Reproduce with:
+
+    curl -X QUERY http://localhost:80/carts/0</failure>
+    </testcase>
+    <testcase name="GET /carts/{id}/items" time="0.610818" />
+    <testcase name="GET /catalogue" time="0.073136">
+      <failure type="failure">1. Test Case ID: VrGmyl
+
+- Unsupported methods
+
+    Unsupported method TRACE returned 404, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[404] Not Found:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Error&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;pre&gt;Cannot TRACE /catalogue&lt;/pre&gt;
+    &lt;/body&gt;`
+
+Reproduce with:
+
+    curl -X TRACE http://localhost:80/catalogue</failure>
+    </testcase>
+    <testcase name="GET /catalogue/{id}" time="0.710026">
+      <failure type="failure">1. Test Case ID: 4PBthv
+
+- Server error
+
+- Unsupported methods
+
+    Unsupported method QUERY returned 502, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[502] Bad Gateway:
+
+    `Bad Gateway`
+
+Reproduce with:
+
+    curl -X QUERY http://localhost:80/catalogue/0</failure>
+    </testcase>
+    <testcase name="GET /customers/{id}" time="0.689959">
+      <failure type="failure">1. Test Case ID: KthwvY
+
+- Server error
+
+- Unsupported methods
+
+    Unsupported method QUERY returned 502, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[502] Bad Gateway:
+
+    `Bad Gateway`
+
+Reproduce with:
+
+    curl -X QUERY http://localhost:80/customers/0</failure>
+    </testcase>
+    <testcase name="GET /orders" time="0.067693">
+      <failure type="failure">1. Test Case ID: G7ddiG
+
+- Server error
+
+- Undocumented HTTP status code
+
+    Received: 500
+    Documented: 200, 401
+
+[500] Internal Server Error:
+
+    `{"message":"User not logged in.","error":{}}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:80/orders</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
