@@ -12,12 +12,12 @@ MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for R
 - **Budget:** 5-minute per run
 - **Repetitions:** 10 per method (30 runs total)
 
-## Key Results (v1.8 / final dataset)
+## Key Results (v2.2 / final dataset)
 | Method | Attempted | Oracle (scoped) | LLM own |
 |---|---|---|---|
 | LLM zero-shot | 62.0% | 43.0% | 15.0% |
 | LLM few-shot | 67.0% | 42.0% | 17.0% |
-| Schemathesis | 100.0% | 90.0% | 0.0% |
+| Schemathesis | 100.0% | 60.0% | 0.0% |
 
 Kruskal-Wallis H = 16.218, p < 0.001. See `results/final/` for the dataset.
 

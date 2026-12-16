@@ -1,16 +1,23 @@
 """
-schemathesis_oracle.py — Corrected per-run Schemathesis oracle.
+schemathesis_oracle.py - per-run Schemathesis oracle (strict and scoped).
 
-Scoped verified rule: a testcase is verified if:
-  - the testcase PASSED (strict), OR
-  - the testcase FAILED but the failure was NOT caused by
-    the operation's own method (e.g., a TRACE/QUERY probe
-    returned 404/502, but the operation's own method works).
+Schemathesis 4.x writes one JUnit <testcase> per operation, named "<METHOD> <path>".
+A testcase can hold several <failure> elements; each section ends with
+"Reproduce with: curl -X <METHOD> <url>" (the method that caused the finding).
+
+  strict_pct : verified only if the testcase has no failure at all.
+  scoped_pct : verified if NO finding was caused by the operation's own method.
+               Probes with methods not in the spec (TRACE, QUERY) are ignored.
+ALL failure elements and sections are read.
 """
 import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+VERBS = ("get", "post", "put", "delete", "patch", "head", "options")
+CURL_RE = re.compile(r"curl\s+-X\s+([A-Za-z]+)")
+SECTION_RE = re.compile(r"(?m)^\s*\d+\.\s+Test Case ID:")
 
 
 def _load_oas(oas_path):
@@ -18,92 +25,51 @@ def _load_oas(oas_path):
 
 
 def _parse_name(name):
-    """Name is 'METHOD /path'. Returns (method, path)."""
     parts = (name or "").strip().split(" ", 1)
     if len(parts) == 2:
-        return parts[0].upper(), parts[1]
+        return parts[0].upper(), parts[1].strip()
     return None, None
 
 
-def _extract_received(text):
-    """Extract the received status code from failure text."""
-    if not text:
-        return None
-    m = re.search(r"Received:\s*(\d{3})", text)
-    if m:
-        return int(m.group(1))
-    m = re.search(r"\[(\d{3})\]", text)
-    if m:
-        return int(m.group(1))
-    return None
-
-
-def _is_own_method_failure(text, expected_method):
-    """
-    Check if the failure was caused by the operation's OWN method,
-    not a probe (TRACE/QUERY).
-    """
-    if not text:
-        return True  # assume own method
-    t = text.lower()
-    # If the failure mentions TRACE or QUERY, it's a probe
-    if "unsupported method trace" in t or "unsupported method query" in t:
-        return False
-    if "unsupported method" in t:
-        return False
-    # "Received: 500" or "Server error" on the own method is a real failure
-    return True
+def _own_method_finding(text, own_method):
+    sections = SECTION_RE.split(text or "")[1:] or [text or ""]
+    for sec in sections:
+        m = CURL_RE.search(sec)
+        if (m.group(1).upper() if m else own_method) == own_method:
+            return True
+    return False
 
 
 def verify_schemathesis_junit(junit_path, oas_path):
     spec = _load_oas(oas_path)
-    all_ops = set()
-    for p, methods in spec.get("paths", {}).items():
-        for verb in methods:
-            if verb.lower() in ("get","post","put","delete","patch","head","options"):
-                all_ops.add((verb.upper(), p))
-
-    tree = ET.parse(junit_path)
-    attempted = set()
-    strict_verified = set()
-    scoped_verified = set()
-
-    for tc in tree.iter("testcase"):
-        name = tc.get("name", "")
-        method, path = _parse_name(name)
-        if not method or not path:
+    all_ops = {(v.upper(), p) for p, item in spec.get("paths", {}).items()
+               for v in item if v.lower() in VERBS}
+    attempted, strict_ok, scoped_ok = set(), set(), set()
+    for tc in ET.parse(junit_path).iter("testcase"):
+        method, path = _parse_name(tc.get("name"))
+        if (method, path) not in all_ops:
             continue
-
-        attempted.add((method, path))
-        failure = tc.find("failure")
-        error = tc.find("error")
-
-        if failure is None and error is None:
-            strict_verified.add((method, path))
-            scoped_verified.add((method, path))
-        else:
-            text = ""
-            if failure is not None:
-                text = (failure.text or "") + " " + (failure.get("message", "") or "")
-            elif error is not None:
-                text = (error.text or "") + " " + (error.get("message", "") or "")
-
-            received = _extract_received(text)
-            own_failure = _is_own_method_failure(text, method)
-
-            # Scoped: verified if the failure is a probe, not the own method
-            if not own_failure:
-                scoped_verified.add((method, path))
-            # If the own method failed but returned a non-5xx (e.g. 404),
-            # still NOT scoped verified — it's a real failure.
-            # This is the strict rule.
-
-    total = len(all_ops) if all_ops else 1
+        key = (method, path)
+        attempted.add(key)
+        nodes = tc.findall("failure") + tc.findall("error")
+        skipped = tc.find("skipped") is not None
+        if not nodes and not skipped:
+            strict_ok.add(key)
+        own_failed = any(_own_method_finding((n.text or "") + "\n" + (n.get("message") or ""), method)
+                         for n in nodes)
+        if not own_failed and not skipped:
+            scoped_ok.add(key)
+    total = len(all_ops) or 1
     return {
-        "strict_pct": round(len(strict_verified) / total * 100, 2),
-        "scoped_pct": round(len(scoped_verified) / total * 100, 2),
+        "strict_pct": round(len(strict_ok) / total * 100, 2),
+        "scoped_pct": round(len(scoped_ok) / total * 100, 2),
         "attempted": len(attempted),
-        "strict_ops": len(strict_verified),
-        "scoped_ops": len(scoped_verified),
+        "strict_ops": len(strict_ok),
+        "scoped_ops": len(scoped_ok),
         "total_ops": len(all_ops),
     }
+
+
+if __name__ == "__main__":
+    import sys
+    print(verify_schemathesis_junit(sys.argv[1], sys.argv[2]))
