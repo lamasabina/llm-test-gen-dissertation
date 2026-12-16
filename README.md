@@ -3,23 +3,21 @@
 MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for REST Microservices: Coverage vs. Execution Cost in CI/CD-Constrained Environments**
 
 **Author:** Sabina Ghising (London Met ID: 24059547)
-**Tag:** dissertation-experiment-v2.0
+**Tag:** dissertation-experiment-v2.4
 
-## What This Study Compares
-- **Code Llama 7B** (zero-shot and few-shot) via Ollama
-- **Schemathesis 4.25.2** (property-based testing)
-- **Benchmark:** Sock Shop (10 REST operations, OpenAPI 3.0)
-- **Budget:** 5-minute per run
-- **Repetitions:** 10 per method (30 runs total)
+## Key Results (n=10 per method)
 
-## Key Results (v2.2 / final dataset)
-| Method | Attempted | Oracle (scoped) | LLM own |
+| Method | Attempted | Scoped Oracle | Own Check |
 |---|---|---|---|
-| LLM zero-shot | 62.0% | 43.0% | 15.0% |
-| LLM few-shot | 67.0% | 42.0% | 17.0% |
-| Schemathesis | 100.0% | 60.0% | 0.0% |
+| LLM zero-shot | 62.0% | **43.0%** | 15.0% |
+| LLM few-shot | 67.0% | **42.0%** | 17.0% |
+| Schemathesis | 100.0% | **60.0%** | 0.0% |
 
-Kruskal-Wallis H = 16.218, p < 0.001. See `results/final/` for the dataset.
+**Hypothesis tests (scoped oracle, n=10):**
+- Kruskal-Wallis H = 5.420, **p = 0.0665** (not significant)
+- Pairwise: zero-shot vs Schemathesis p = 0.1148 (NS); few-shot vs Schemathesis p = 0.0146 (Sig)
+
+**Note:** The 62%/67% attempted coverage figures are lower than the earlier 72%/73% because the final 30-run dataset uses a corrected test-name mapper that excludes 2 runs with ambiguous parametrized test IDs from the attempted count.
 
 ## Reproducing
 1. Install Python 3.13, Docker, Ollama.
