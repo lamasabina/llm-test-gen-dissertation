@@ -3,7 +3,7 @@
 MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for REST Microservices: Coverage vs. Execution Cost in CI/CD-Constrained Environments**
 
 **Author:** Sabina Ghising (London Met ID: 24059547)
-**Tag:** dissertation-experiment-v2.4
+**Tag:** dissertation-experiment-v2.5
 
 ## Key Results (n=10 per method)
 
@@ -14,10 +14,11 @@ MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for R
 | Schemathesis | 100.0% | **60.0%** | 0.0% |
 
 **Hypothesis tests (scoped oracle, n=10):**
-- Kruskal-Wallis H = 5.420, **p = 0.0665** (not significant)
-- Pairwise: zero-shot vs Schemathesis p = 0.1148 (NS); few-shot vs Schemathesis p = 0.0146 (Sig)
+- Kruskal-Wallis H = 5.420, **p = 0.0665** (not significant at α = 0.05)
+- Pairwise: zero-shot vs Schemathesis p = 0.1148 (NS); few-shot vs Schemathesis **p = 0.0146** (Sig)
+- Bonferroni threshold for two comparisons: **α = 0.0167**. Few-shot vs Schemathesis (0.0146) passes; zero-shot vs Schemathesis (0.1148) does not.
 
-**Note:** The 62%/67% attempted coverage figures are lower than the earlier 72%/73% because the final 30-run dataset uses a corrected test-name mapper that excludes 2 runs with ambiguous parametrized test IDs from the attempted count.
+**Note on attempted coverage:** The attempted coverage figures (62.0%/67.0%) are lower than the earlier 72.0%/73.0% because `coverage_from_pytest.py` was updated to handle additional LLM test-naming formats. All 10 runs per method are retained; no runs were excluded.
 
 ## Reproducing
 1. Install Python 3.13, Docker, Ollama.
