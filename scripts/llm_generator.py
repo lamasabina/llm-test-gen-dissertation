@@ -1,14 +1,4 @@
-#!/usr/bin/env python3
 """
-        # Warm-up: ensure model is loaded before timing
-        try:
-            requests.post(
-                self.model["ollama_url"],
-                json={"model": self.model["name"], "prompt": "hello", "stream": False},
-                timeout=60,
-            )
-        except Exception:
-            pass
 scripts/llm_generator.py — Milestone 3
 
 Responsibility:
@@ -22,8 +12,7 @@ Design (for the implementation chapter):
   - Generation time is wall-clock, captured client-side; includes HTTP
     round-trip and any Ollama queueing. NOT taken from Ollama's internal timer.
   - Tokens come from Ollama's response (prompt_eval_count / eval_count).
-  - One generation = one atomic call. Timeout / retry / SIGKILL is the
-    experiment_runner's job, not this module's.
+  - Warm-up call is sent in __init__ so the model is loaded before timing.
 """
 from __future__ import annotations
 
@@ -49,11 +38,23 @@ class LLMGenerator:
             cfg = yaml.safe_load(f)
         self.model = cfg["model"]
         self.benchmark = cfg["benchmarks"][0]
+        self._warm_up()
+
+    def _warm_up(self) -> None:
+        """Send a trivial prompt so the model is loaded before timing."""
+        try:
+            requests.post(
+                self.model["ollama_url"],
+                json={"model": self.model["name"], "prompt": "hi", "stream": False},
+                timeout=60,
+            )
+        except Exception:
+            pass
 
     # ── public API ──────────────────────────────────────────
 
-    def generate(self, strategy: Strategy, seed: int | None = None, output_dir: Path | None = None) -> dict:
-        """Generate tests. Returns a structured record."""
+    def generate(self, strategy: Strategy, seed: int | None = None,
+                 output_dir: Path | None = None) -> dict:
         if strategy not in ("llm_zero_shot", "llm_few_shot"):
             raise ValueError(f"Unknown strategy: {strategy}")
 
@@ -63,8 +64,12 @@ class LLMGenerator:
 
         payload = {
             "model": self.model["name"],
-            "prompt": prompt, "stream": False,
-            "options": {"temperature": self.model["temperature"], "seed": seed if seed is not None else self.model.get("seed_base", 42)},
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "temperature": self.model["temperature"],
+                "seed": seed if seed is not None else self.model.get("seed_base", 42),
+            },
         }
 
         t0 = time.perf_counter()
@@ -131,32 +136,19 @@ class LLMGenerator:
 if __name__ == "__main__":
     print("=== LLMGenerator self-test ===")
     gen = LLMGenerator()
-
-    # Pre-flight
     print(f"model         = {gen.model['name']}")
     print(f"oas_path      = {gen.benchmark['oas_path']}")
-    print(f"template 0-shot = {PROMPTS_DIR / 'zero_shot.txt'}")
-    print(f"template n-shot = {PROMPTS_DIR / 'few_shot.txt'}")
 
     if not gen._ollama_alive():
-        print("\n❌ Ollama not reachable at http://localhost:11434")
-        print("   Open a second terminal and run: ollama serve")
+        print("\n❌ Ollama not reachable")
         raise SystemExit(1)
     print("\n✅ Ollama reachable")
 
-    # Two real generations (zero-shot then few-shot)
     for strategy in ("llm_zero_shot", "llm_few_shot"):
         print(f"\n[{strategy}] generating ...")
-        try:
-            rec = gen.generate(strategy, output_dir=PROJECT_ROOT / "results" / "raw")
-        except Exception as e:
-            print(f"❌ {strategy} failed: {e}")
-            raise
+        rec = gen.generate(strategy, output_dir=PROJECT_ROOT / "results" / "raw")
         print(f"  generation_time_s = {rec['generation_time_s']}")
         print(f"  prompt_tokens     = {rec['prompt_tokens']}")
         print(f"  completion_tokens = {rec['completion_tokens']}")
-        print(f"  generated_chars   = {rec['generated_chars']}")
-        print(f"  first 100 chars   = {rec['generated_code'][:100]!r}")
 
     print("\nSELF-TEST PASSED")
-    print("Outputs written to results/raw/")

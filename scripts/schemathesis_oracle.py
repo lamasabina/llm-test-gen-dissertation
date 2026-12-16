@@ -1,10 +1,11 @@
 """
-schemathesis_oracle.py — per-run Schemathesis JUnit XML oracle.
+schemathesis_oracle.py — Corrected per-run Schemathesis oracle.
 
-Reads a single Schemathesis JUnit XML file and returns:
-  - strict_pct:    strict verified % (only JUnit-passed testcases)
-  - scoped_pct:    scoped verified % (passed + non-5xx failures)
-  - attempted:     number of operations attempted
+Scoped verified rule: a testcase is verified if:
+  - the testcase PASSED (strict), OR
+  - the testcase FAILED but the failure was NOT caused by
+    the operation's own method (e.g., a TRACE/QUERY probe
+    returned 404/502, but the operation's own method works).
 """
 import json
 import re
@@ -17,6 +18,7 @@ def _load_oas(oas_path):
 
 
 def _parse_name(name):
+    """Name is 'METHOD /path'. Returns (method, path)."""
     parts = (name or "").strip().split(" ", 1)
     if len(parts) == 2:
         return parts[0].upper(), parts[1]
@@ -24,27 +26,33 @@ def _parse_name(name):
 
 
 def _extract_received(text):
+    """Extract the received status code from failure text."""
     if not text:
         return None
-    # Pattern 1: "Received: 500"
     m = re.search(r"Received:\s*(\d{3})", text)
     if m:
         return int(m.group(1))
-    # Pattern 2: "[404] Not Found" or "[502] Bad Gateway"
     m = re.search(r"\[(\d{3})\]", text)
-    if m:
-        return int(m.group(1))
-    # Pattern 3: "assert 404 ==" (pytest style, for LLM runs)
-    m = re.search(r"assert (\d{3}) ==", text)
     if m:
         return int(m.group(1))
     return None
 
-def _extract_documented(text):
-    m = re.search(r"Documented:\s*([\d,\s]+)", text or "")
-    if m:
-        return [int(x.strip()) for x in m.group(1).split(",") if x.strip().isdigit()]
-    return []
+
+def _is_own_method_failure(text, expected_method):
+    """
+    Check if the failure was caused by the operation's OWN method,
+    not a probe (TRACE/QUERY).
+    """
+    if not text:
+        return True  # assume own method
+    t = text.lower()
+    # If the failure mentions TRACE or QUERY, it's a probe
+    if "unsupported method trace" in t or "unsupported method query" in t:
+        return False
+    if "unsupported method" in t:
+        return False
+    # "Received: 500" or "Server error" on the own method is a real failure
+    return True
 
 
 def verify_schemathesis_junit(junit_path, oas_path):
@@ -71,7 +79,6 @@ def verify_schemathesis_junit(junit_path, oas_path):
         error = tc.find("error")
 
         if failure is None and error is None:
-            # Strict: JUnit passed
             strict_verified.add((method, path))
             scoped_verified.add((method, path))
         else:
@@ -82,11 +89,14 @@ def verify_schemathesis_junit(junit_path, oas_path):
                 text = (error.text or "") + " " + (error.get("message", "") or "")
 
             received = _extract_received(text)
-            documented = _extract_documented(text)
+            own_failure = _is_own_method_failure(text, method)
 
-            # Scoped: JUnit failed but API returned non-5xx
-            if received is not None and received < 500:
+            # Scoped: verified if the failure is a probe, not the own method
+            if not own_failure:
                 scoped_verified.add((method, path))
+            # If the own method failed but returned a non-5xx (e.g. 404),
+            # still NOT scoped verified — it's a real failure.
+            # This is the strict rule.
 
     total = len(all_ops) if all_ops else 1
     return {
