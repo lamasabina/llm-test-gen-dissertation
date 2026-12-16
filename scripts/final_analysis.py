@@ -55,7 +55,7 @@ for m in methods:
 print("\n" + "=" * 78)
 print("HYPOTHESIS TEST — H1: Method affects verified coverage")
 print("=" * 78)
-groups = [get(m, "verified_coverage_pct") for m in methods]
+groups = [get(m, "verified_via_oracle_pct") for m in methods]
 h, p = stats.kruskal(*groups)
 p_str = "p < 0.001" if p < 0.001 else f"p = {p:.4f}"
 print(f"Kruskal-Wallis H = {h:.3f}, {p_str}")
@@ -65,8 +65,8 @@ print("→ " + ("REJECT H0 (methods differ significantly)" if p < 0.05
 # Pairwise: Schemathesis vs each LLM
 print("\nPairwise (Mann-Whitney U, two-sided):")
 for llm in ("llm_zero_shot", "llm_few_shot"):
-    a = get(llm, "verified_coverage_pct")
-    b = get("schemathesis", "verified_coverage_pct")
+    a = get(llm, "verified_via_oracle_pct")
+    b = get("schemathesis", "verified_via_oracle_pct")
     u, p = stats.mannwhitneyu(a, b, alternative="two-sided")
     print(f"  {llm:15s} vs schemathesis: U={u:.1f}, p={p:.4f}")
 
