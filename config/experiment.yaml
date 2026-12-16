@@ -8,22 +8,19 @@ model:
 benchmarks:
 - name: sock-shop
   base_url: http://localhost:80
-  compose_file: /Users/sabinaghising/dissertation/sock-shop/deploy/docker-compose/docker-compose.yml
+  compose_file: benchmarks/sock-shop/docker-compose.yml
   health_endpoint: /catalogue
   oas_path: config/sock-shop-oas.json
   language: go
-  endpoint_count: 42
+  endpoint_count: 10
   ready_timeout_s: 120
 methods:
 - llm_zero_shot
 - llm_few_shot
-- restler
 - schemathesis
 time_budgets_minutes:
 - 5
-- 15
-- 30
-repetitions: 5
+repetitions: 10
 paths:
   results_raw: results/raw
   results_processed: results/processed

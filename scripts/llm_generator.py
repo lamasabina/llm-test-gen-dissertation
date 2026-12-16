@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """
+        # Warm-up: ensure model is loaded before timing
+        try:
+            requests.post(
+                self.model["ollama_url"],
+                json={"model": self.model["name"], "prompt": "hello", "stream": False},
+                timeout=60,
+            )
+        except Exception:
+            pass
 scripts/llm_generator.py — Milestone 3
 
 Responsibility:

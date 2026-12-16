@@ -24,9 +24,21 @@ def _parse_name(name):
 
 
 def _extract_received(text):
-    m = re.search(r"Received:\s*(\d{3})", text or "")
-    return int(m.group(1)) if m else None
-
+    if not text:
+        return None
+    # Pattern 1: "Received: 500"
+    m = re.search(r"Received:\s*(\d{3})", text)
+    if m:
+        return int(m.group(1))
+    # Pattern 2: "[404] Not Found" or "[502] Bad Gateway"
+    m = re.search(r"\[(\d{3})\]", text)
+    if m:
+        return int(m.group(1))
+    # Pattern 3: "assert 404 ==" (pytest style, for LLM runs)
+    m = re.search(r"assert (\d{3}) ==", text)
+    if m:
+        return int(m.group(1))
+    return None
 
 def _extract_documented(text):
     m = re.search(r"Documented:\s*([\d,\s]+)", text or "")
