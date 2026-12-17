@@ -122,6 +122,7 @@ class SchemathesisRunner:
             "exit_code": proc.returncode,
             "attempted_ops": tested,
             "verified_ops": verified,
+            "scoped_ops": scoped,
             "server_errors": server_errors,
             "undocumented_status_findings": undoc,
             "unsupported_method_findings": unsupp,

@@ -232,19 +232,16 @@ class ExperimentRunner:
                     if verb.lower() in ("get","post","put","delete","patch","head","options"):
                         all_ops.append((p, verb.upper()))
 
-            # Verify each operation against the oracle
-            oracle_passed = 0
-            for (path, verb) in all_ops:
-                ok, _, _ = oracle.verify(path, verb)
-                if ok:
-                    oracle_passed += 1
-
+            # Verify each operation from the JUnit XML (method-appropriate oracle)
+            xml_path = exec_result.get("junit_xml_path")
+            if not xml_path:
+                raise RuntimeError("no JUnit XML produced (pytest collection or timeout error)")
+            oracle_passed, _attempted, _per_test = oracle.verify_junit(xml_path)
             record["verified_via_oracle_pct"] = round(
                 oracle_passed / len(all_ops) * 100, 2
             ) if all_ops else 0.0
             print(f"  oracle: {oracle_passed}/{len(all_ops)} operations verified ({record['verified_via_oracle_pct']}%)")
         except Exception as e:
-
             print(f"oracle verification failed: {e}")
             record["verified_via_oracle_pct"] = ""
 
