@@ -38,7 +38,7 @@ print(f"{'method':18s} {'metric':22s} {'mean':>8s} {'95% CI':>18s} {'SD':>7s}")
 print("-" * 78)
 for m in methods:
     for col, name in [("api_operation_coverage_pct", "attempted_cov_%"),
-                      ("verified_via_oracle_pct", "oracle_cov_%"),
+                      ("verified_coverage_pct", "own_check_cov_%"),
                       ("verified_via_oracle_pct", "scoped_oracle_cov_%"),
                       ("generation_time_s", "gen_time_s"),
                       ("total_method_time_s", "total_time_s"),

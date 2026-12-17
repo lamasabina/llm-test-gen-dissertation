@@ -115,32 +115,12 @@ class ExperimentRunner:
                 record["execution_time_s"] = ""
                 record["total_method_time_s"] = res["total_time_s"]
 
-                # ── Shared oracle (Item #1) ─────────────────────
-                try:
-                    from oracle import OASOracle
-                    oracle = OASOracle(
-                        self.cfg["benchmarks"][0]["oas_path"],
-                        bm.base_url,
-                    )
-                    import json as _json
-                    spec = _json.loads(Path(self.cfg["benchmarks"][0]["oas_path"]).read_text())
-                    all_ops = []
-                    for p, methods_dict in spec.get("paths", {}).items():
-                        for verb in methods_dict:
-                            if verb.lower() in ("get","post","put","delete","patch","head","options"):
-                                all_ops.append((p, verb.upper()))
-                    oracle_passed = 0
-                    for (path, verb) in all_ops:
-                        ok, _, _ = oracle.verify(path, verb)
-                        if ok:
-                            oracle_passed += 1
-                    record["verified_via_oracle_pct"] = round(
-                        oracle_passed / len(all_ops) * 100, 2
-                    ) if all_ops else 0.0
-                    print(f"  oracle: {oracle_passed}/{len(all_ops)} operations verified ({record['verified_via_oracle_pct']}%)")
-                except Exception as e:
-                    print(f"oracle verification failed: {e}")
-                    record["verified_via_oracle_pct"] = ""
+                # ── Shared oracle: scoped score from the saved JUnit XML ──
+                import json as _json
+                _n_ops = sum(1 for _p, _m in _json.loads(Path(self.cfg["benchmarks"][0]["oas_path"]).read_text())["paths"].items()
+                             for _v in _m if _v.lower() in ("get","post","put","delete","patch","head","options"))
+                record["verified_via_oracle_pct"] = round(res.get("scoped_ops", 0) / _n_ops * 100, 2) if _n_ops else 0.0
+                print(f"  oracle (scoped): {res.get('scoped_ops', 0)}/{_n_ops} operations verified ({record['verified_via_oracle_pct']}%)")
                 record["api_operation_coverage_pct"] = round(
                     res["attempted_ops"] / max(total, 1) * 100, 2
                 ) if res["attempted_ops"] else 0.0

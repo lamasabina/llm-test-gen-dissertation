@@ -23,11 +23,8 @@ class SchemathesisRunner:
         self.timeout_s = timeout_s
 
     def _xml_path(self):
-        from pathlib import Path as _P
-        tmp = _P("/tmp/schem_junit.xml")
-        if tmp.exists():
-            tmp.unlink()
-        return str(tmp)
+        """Path of the JUnit report. Does NOT delete it (it is read after the run)."""
+        return "/tmp/schem_junit.xml"
 
 
     def run(self) -> dict:
@@ -99,19 +96,14 @@ class SchemathesisRunner:
         schema_err    = int(schema_m.group(1)) if schema_m else 0
         bugs_found    = int(bugs_m.group(1)) if bugs_m else 0
 
-        # Verified = tested operations where API did NOT return 5xx
-        # ── Verified from JUnit XML (same PASSED semantics as LLM) ──
+        # Verified from JUnit XML using the shared Schemathesis oracle
         verified = 0
+        scoped = 0
         try:
-            import xml.etree.ElementTree as ET
-            junit_path = self._xml_path()
-            if Path(junit_path).exists() and Path(junit_path).stat().st_size > 0:
-                tree = ET.parse(junit_path)
-                for tc in tree.iter("testcase"):
-                    if (tc.find("failure") is None
-                        and tc.find("error") is None
-                        and tc.find("skipped") is None):
-                        verified += 1
+            from schemathesis_oracle import verify_schemathesis_junit
+            r = verify_schemathesis_junit(self._xml_path(), str(self.oas_path))
+            verified = r["strict_ops"]
+            scoped = r["scoped_ops"]
         except Exception as e:
             print(f"[WARN] JUnit parse failed: {e}")
 
