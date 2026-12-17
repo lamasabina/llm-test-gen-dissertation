@@ -17,11 +17,16 @@
 - pytest 9.1.1
 
 ## Run Dates
-- Reps 1–5: 11 December 2026
-- Reps 6–10: 12 December 2026
+- Final 30-run dataset: 16 December 2026 (08:22–08:36 GMT+5:45)
+- Earlier re-scoring: 11–12 December 2026
 - Schemathesis re-runs: 16 December 2026
 
 ## Known Limitations
-- Warm-up was added after the 30 runs; first run of each batch may include model-load time.
+- Warm-up was added after the final 30 runs; first run of each batch may include model-load time.
 - 8GB RAM is a proxy for a small CI runner, not an equivalent.
 - TrainTicket excluded due to 33–66GB RAM requirement.
+
+## Budget Sensitivity Runs
+- 16 December 2026, ~19:40 GMT+5:45, same laptop (Apple M2, 8GB RAM)
+- 10 reps × 3 methods × 2 budgets (30s, 60s)
+- Results: `results/final/budget_sensitivity_30_60.csv`
