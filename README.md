@@ -3,7 +3,7 @@
 MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for REST Microservices: Coverage vs. Execution Cost in CI/CD-Constrained Environments**
 
 **Author:** Sabina Ghising (London Met ID: 24059547)
-**Tag:** dissertation-experiment-v2.5
+**Tag:** dissertation-experiment-v3.0-final
 
 ## Key Results (n=10 per method)
 
@@ -11,14 +11,20 @@ MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for R
 |---|---|---|---|
 | LLM zero-shot | 62.0% | **43.0%** | 15.0% |
 | LLM few-shot | 67.0% | **42.0%** | 17.0% |
-| Schemathesis | 100.0% | **60.0%** | 0.0% |
+| Schemathesis | 100.0% | **60.0%** | 10.0% |
 
 **Hypothesis tests (scoped oracle, n=10):**
 - Kruskal-Wallis H = 5.420, **p = 0.0665** (not significant at α = 0.05)
 - Pairwise: zero-shot vs Schemathesis p = 0.1148 (NS); few-shot vs Schemathesis **p = 0.0146** (Sig)
-- Bonferroni threshold for two comparisons: **α = 0.0167**. Few-shot vs Schemathesis (0.0146) passes; zero-shot vs Schemathesis (0.1148) does not.
+- Bonferroni threshold: **α = 0.0167**. Few-shot vs Schemathesis (0.0146) passes; zero-shot (0.1148) does not.
 
-**Note on attempted coverage:** The attempted coverage figures (62.0%/67.0%) are lower than the earlier 72.0%/73.0% because `coverage_from_pytest.py` was updated to handle additional LLM test-naming formats. All 10 runs per method are retained; no runs were excluded.
+**Own-check hypothesis tests (n=10):**
+- Kruskal-Wallis H = 3.31, **p = 0.19** (not significant)
+- Zero-shot vs Schemathesis p = 0.69 (NS); few-shot vs Schemathesis **p = 0.0146** (Sig)
+
+**Correction (v3.0):** Earlier versions reported Schemathesis "own check" as 0%. A bug in `schemathesis_runner.py` deleted the JUnit report before it was read. The corrected value is 10% (strict). The live runner now scores every method from its saved JUnit XML.
+
+**Budget sensitivity:** 30s binds for both LLM methods; 60s binds only for few-shot; 300s (main experiment) does not bind.
 
 ## Reproducing
 1. Install Python 3.13, Docker, Ollama.
