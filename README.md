@@ -45,3 +45,12 @@ MIT (see LICENSE)
 ## Data Location
 
 The **final dataset** is `results/final/results_final_30.csv`. The files in `results/raw/` (including `results.csv` and `reconciled_results.csv`) contain pilot runs from earlier iterations and are **not** the final data. Use `results/final/` for all thesis numbers.
+
+## Which script produces which thesis number
+
+| Thesis item | Source |
+|---|---|
+| Main results (all metrics) | `results/final/results_final_30.csv` via `scripts/final_analysis.py` |
+| Timeouts and sensitivity | `results/final/budget_sensitivity_30_60.csv` (timeouts and LLM verified only; Schemathesis own-check not measured) |
+| Failure categories | `results/final/failure_analysis_final.csv` (n = 227) |
+| Schemathesis findings | `results/raw/schemathesis_junit/` |
