@@ -9,7 +9,7 @@
 ## Software
 - Python 3.13.14
 - Docker Desktop 24.0.7
-- Ollama 0.5.x
+- ollama version is 0.40.21
 - Model: codellama:7b-instruct-q4_K_M
 - Temperature: 0.2
 - Seeds: 42 + rep

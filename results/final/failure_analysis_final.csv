@@ -1,0 +1,10 @@
+axis,count,percentage
+wrong_status,0,0
+wrong_response_shape,0,0
+expected_field_missing,0,0
+true_assertion_error,0,0
+path_parameter,0,0
+method_mismatch,0,0
+invalid_id,0,0
+auth_required,0,0
+connection_error,0,0

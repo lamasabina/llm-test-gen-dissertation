@@ -41,3 +41,7 @@ MSc dissertation: **Empirical Evaluation of LLM-Based Test Case Generation for R
 
 ## License
 MIT (see LICENSE)
+
+## Data Location
+
+The **final dataset** is `results/final/results_final_30.csv`. The files in `results/raw/` (including `results.csv` and `reconciled_results.csv`) contain pilot runs from earlier iterations and are **not** the final data. Use `results/final/` for all thesis numbers.
