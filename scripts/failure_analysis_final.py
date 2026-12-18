@@ -6,7 +6,7 @@ import glob
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-files = sorted(glob.glob("results/final/junit_xml/pytest_llm_*.xml"))
+files = sorted(glob.glob("results/final/junit_xml/llm_*.xml"))
 print(f"Found {len(files)} final LLM JUnit XML files")
 
 counts = {
@@ -52,7 +52,11 @@ for f in files:
     for tc in tree.iter("testcase"):
         if tc.find("failure") is None and tc.find("error") is None:
             continue
-        failure = tc.find("failure") or tc.find("error")
+        failure = tc.find("failure")
+        if failure is None:
+            failure = tc.find("error")
+        if failure is None:
+            continue
         text = (failure.text or "") + " " + (failure.get("message", "") or "")
         name = tc.get("name", "")
         counts[classify(text, name)] += 1
